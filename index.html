@@ -1,206 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#080808" />
-  <meta name="description" content="Coffee Ta Cocktails — coffee, smoothies, signature cocktails and more. Order online for pickup or delivery." />
-  <title>Coffee Ta Cocktails | Order Online</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100b0a">
+  <meta name="description" content="Coffee ta Cocktails in Jackson, Mississippi. Fresh coffee, breakfast, wings, pizza, signature cocktails and more. Call 601.272.5044 to place and pay for your order.">
+  <title>Coffee ta Cocktails | Coffee, Food & Cocktails in Jackson, MS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261229">
+  <script defer src="config.js?v=20261229"></script>
+  <script defer src="app.js?v=20261229"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement" id="eventBanner"><a href="#new-year"><strong>NEW YEAR'S EVE</strong><span>Thursday, December 31 · Doors open 10 PM</span><span aria-hidden="true">→</span></a></div>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Coffee Ta Cocktails home">
-      <img src="assets/logo.png" alt="Coffee Ta Cocktails logo" />
-    </a>
-    <nav>
-      <a href="#menu">Menu</a>
-      <a href="#about">About</a>
-      <a href="#visit">Visit</a>
-      <button class="btn btn-gold" data-open-order>Order Now</button>
-    </nav>
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="Coffee ta Cocktails home"><img src="assets/logo.png" width="72" height="72" alt="Coffee ta Cocktails"><span>COFFEE <i>ta</i> COCKTAILS</span></a>
+      <button class="mobile-toggle" id="mobileToggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu <span aria-hidden="true">☰</span></button>
+      <nav id="siteNav" aria-label="Main navigation">
+        <a href="#menu">Menus</a><a id="eventNav" href="#new-year">Events</a><a href="#visit">Hours & Location</a>
+      </nav>
+      <a class="btn btn-gold header-call" href="tel:+16012725044">Call 601.272.5044</a>
+    </div>
   </header>
-
-  <main>
+  <main id="main">
     <section id="home" class="hero">
-      <div class="hero-glow"></div>
-      <div class="hero-copy">
-        <span class="eyebrow">COFFEE • CAFÉ • COCKTAILS</span>
-        <h1>Start with coffee.<br><em>Stay for the vibe.</em></h1>
-        <p>Fresh coffee, handcrafted drinks, smoothies and cocktails — all in one place.</p>
-        <div class="hero-actions">
-          <button class="btn btn-red" data-open-order>Order Online</button>
-          <a class="btn btn-outline" href="#menu">View Menu</a>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR LOCAL CAFÉ & COCKTAIL LOUNGE · JACKSON, MS</p>
+          <h1>Good coffee.<br>Good mood.<br><em>Good times.</em></h1>
+          <p class="hero-lead">Start your day with a fresh cup and breakfast. Come back for delicious food, handcrafted cocktails and good company.</p>
+          <div class="hero-actions"><a class="btn btn-gold" href="#menu">Explore our menus <span aria-hidden="true">↓</span></a><a class="btn btn-outline" href="tel:+16012725044">Call ahead</a></div>
+          <div class="hero-info"><span>☕ Coffee &amp; breakfast from 7 AM</span><span>◇ Cocktails from 5 PM</span></div>
         </div>
-        <div class="order-options">
-          <span>✓ Pickup</span><span>✓ DoorDash Delivery Ready</span><span>✓ Mobile Friendly</span>
+        <div class="hero-art" aria-label="Featured hot drinks and cocktails">
+          <img src="assets/hot-favorites.webp" alt="Warm up with hot favorites, including hot chocolate and espresso drinks" width="700" height="1241" class="hero-art-coffee">
+          <img src="assets/featured-cocktails.webp" alt="Featured cocktails: Grandad, our house Long Island, and Old Fashioned" width="700" height="1241" class="hero-art-cocktails">
+          <div class="hero-art-caption"><span>DAY TO NIGHT</span><strong>Something for every mood</strong></div>
         </div>
-      </div>
-      <div class="hero-logo-wrap">
-        <img src="assets/logo.png" alt="" class="hero-logo" />
       </div>
     </section>
-
-    <section class="quick-order">
-      <div>
-        <span class="eyebrow">SKIP THE LINE</span>
-        <h2>Order your favorites online.</h2>
+    <div class="call-strip">
+      <div class="shell call-inner">
+        <div><p class="eyebrow">SHORT ON TIME?</p><h2>Call ahead. Place &amp; pay for your order.</h2></div>
+        <a class="call-number" href="tel:+16012725044">601.272.5044 <span aria-hidden="true">↗</span></a>
+        <p>Card only · Credit, debit &amp; mobile wallets · No cash</p>
       </div>
-      <button class="btn btn-gold" data-open-order>Start Order</button>
+    </div>
+    <section id="new-year" class="event-section shell">
+      <a class="event-poster" href="assets/new-years-eve.webp" target="_blank" rel="noopener"><img src="assets/new-years-eve.webp" alt="Coffee ta Cocktails New Year's Eve celebration: doors open at 10 PM, specialty drinks, fireworks, games and a good time" width="941" height="1670"></a>
+      <div class="event-copy">
+        <p class="eyebrow event-eyebrow">RING IN 2027 WITH US</p><h2>New Year's Eve<br><em>Celebration</em></h2>
+        <div class="event-date"><div class="date-box"><span>DEC</span><strong>31</strong></div><div><strong>Thursday, December 31, 2026</strong><p>Doors open at <b>10:00 PM</b></p></div></div>
+        <p>Good drinks. Big energy. New beginnings. Join us for specialty drinks, fireworks, games and a good time as we count down to the new year together.</p>
+        <div class="event-actions"><a class="btn btn-gold" href="tel:+16012725044">Call for event details</a><a class="btn btn-outline" href="#visit">Get directions</a></div>
+        <small>Alcohol served to guests 21+ with valid ID. Please drink responsibly.</small>
+      </div>
     </section>
-
     <section id="menu" class="menu-section">
-      <div class="section-heading">
-        <span class="eyebrow">OUR MENU</span>
-        <h2>Something for every mood.</h2>
-        <p>Choose a category below to add items directly to your order.</p>
-      </div>
-
-      <div class="menu-tabs" role="tablist">
-        <button class="tab active" data-category="coffee">Coffee</button>
-        <button class="tab" data-category="espresso">Espresso</button>
-        <button class="tab" data-category="frappes">Frappes</button>
-        <button class="tab" data-category="tea">Tea & More</button>
-        <button class="tab" data-category="smoothies">Smoothies</button>
-        <button class="tab" data-category="signature-coffee">Signature Coffees</button>
-        <button class="tab" data-category="cocktails">Cocktails</button>
-        <button class="tab" data-category="beer-wine">Beer & Wine</button>
-      </div>
-
-      <div id="menuGrid" class="menu-grid"></div>
-
-      <div class="full-menu">
-        <h3>Original menus</h3>
-        <div class="menu-posters">
-          <a href="assets/coffee-menu.png" target="_blank"><img src="assets/coffee-menu.png" alt="Coffee menu"></a>
-          <a href="assets/cocktails-menu.png" target="_blank"><img src="assets/cocktails-menu.png" alt="Cocktails menu"></a>
+      <div class="shell">
+        <div class="section-heading menu-heading">
+          <div><p class="eyebrow">COFFEE · FOOD · COCKTAILS</p><h2>The menus</h2><p>Find your favorites, select your options and build a list for call-in ordering.</p></div>
+          <a class="btn btn-outline menu-download" href="assets/coffee-food-menu-2026.webp" target="_blank" rel="noopener">View café &amp; food menu <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="menu-toolbar">
+          <div class="menu-tabs" role="group" aria-label="Menu categories" id="menuTabs"></div>
+          <label class="menu-search"><span class="sr-only">Search menu</span><span aria-hidden="true">⌕</span><input id="menuSearch" type="search" placeholder="Search menu" autocomplete="off"></label>
+        </div>
+        <div class="menu-subheading"><h3 id="categoryTitle">Coffee &amp; espresso</h3><span>Prices include tax</span></div>
+        <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+        <noscript><p>View the café and food menu above, or call 601.272.5044 for all current offerings.</p></noscript>
+        <div class="menu-bottom"><p>Ready to order? We'll confirm availability and take payment by phone.</p><button class="btn btn-gold" type="button" data-open-order>Review my order list</button></div>
       </div>
     </section>
-
-    <section id="about" class="about-section">
-      <div class="about-card">
-        <span class="eyebrow">COFFEE BY DAY • COCKTAILS BY NIGHT</span>
-        <h2>A local spot built for good drinks and good company.</h2>
-        <p>Coffee Ta Cocktails brings café favorites and a relaxed cocktail experience together under one roof. Grab a morning coffee, meet a friend for a smoothie, or unwind with a signature drink.</p>
+    <section id="visit" class="visit-section shell">
+      <div class="visit-copy"><p class="eyebrow">COME SIP, EAT &amp; UNWIND</p><h2>See you at C2C.</h2><p>Whether you're starting your morning or winding down in the evening, we're here for good food, good drinks and good company.</p>
+        <address><strong>Coffee ta Cocktails</strong><br>5260 Greenway Drive Exd<br>Jackson, MS 39204 · Door #6</address>
+        <div class="visit-actions"><a class="btn btn-gold" href="tel:+16012725044">Call 601.272.5044</a><a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=5260+Greenway+Drive+Exd+Jackson+MS+39204" target="_blank" rel="noopener">Directions ↗</a></div>
+        <p class="payment-note">Card payments only. Debit, credit and Apple Pay / Google Pay / Samsung Pay accepted. No cash.</p>
       </div>
-      <div class="age-card">
-        <strong>21+ Alcohol Notice</strong>
-        <p>Alcohol purchases require valid government-issued identification and are subject to local laws and delivery eligibility.</p>
-      </div>
-    </section>
-
-    <section id="visit" class="visit-section">
-      <div>
-        <span class="eyebrow">VISIT US</span>
-        <h2>Coffee Ta Cocktails</h2>
-        <p id="storeAddress">Add store address in config.js</p>
-        <p id="storeHours">Add store hours in config.js</p>
-      </div>
-      <div class="visit-actions">
-        <a id="directionsBtn" class="btn btn-outline" href="#" target="_blank" rel="noopener">Directions</a>
-        <a id="phoneBtn" class="btn btn-gold" href="#">Call Us</a>
-      </div>
+      <div class="hours-card"><p class="eyebrow">PLAN YOUR VISIT</p><h3>Hours of operation</h3><dl class="hours-list">
+        <div><dt>Tuesday – Thursday</dt><dd>7:00 AM – 2:00 PM<br>5:00 PM – 9:00 PM</dd></div>
+        <div><dt>Friday – Saturday</dt><dd>7:00 AM – 2:00 PM<br>5:00 PM – 10:00 PM</dd></div>
+        <div><dt>Sunday – Monday</dt><dd class="closed">Closed</dd></div>
+      </dl><p>We close between 2:00 PM and 5:00 PM on operating days.</p><p id="holidayHours" class="holiday-hours">Special event: New Year's Eve doors open at 10:00 PM.</p></div>
     </section>
   </main>
-
-  <footer>
-    <img src="assets/logo.png" alt="Coffee Ta Cocktails" />
-    <p>Good coffee. Good drinks. Good company.</p>
-    <small>© <span id="year"></span> Coffee Ta Cocktails. Please drink responsibly.</small>
-  </footer>
-
-  <button class="floating-cart" id="floatingCart" data-open-order aria-label="Open order cart">
-    <span>Order</span>
-    <b id="cartCount">0</b>
-  </button>
-
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="order-drawer" id="orderDrawer" aria-hidden="true">
-    <div class="drawer-head">
-      <div>
-        <span class="eyebrow">YOUR ORDER</span>
-        <h2>Order Online</h2>
-      </div>
-      <button class="icon-btn" id="closeDrawer" aria-label="Close order">×</button>
-    </div>
-
-    <div class="fulfillment">
-      <button class="fulfill active" data-fulfillment="pickup">Pickup</button>
-      <button class="fulfill" data-fulfillment="delivery">Delivery</button>
-    </div>
-
-    <div id="deliveryNotice" class="delivery-notice hidden">
-      <strong>DoorDash Delivery</strong>
-      <p>Connect your DoorDash Storefront URL in <code>config.js</code>. Once added, this button sends guests directly to your DoorDash ordering page.</p>
-      <a class="btn btn-red full" id="doorDashBtn" href="#" target="_blank" rel="noopener">Continue with DoorDash</a>
-    </div>
-
+  <footer><div class="shell footer-inner"><a href="#home" class="footer-brand"><img src="assets/logo.png" alt="Coffee ta Cocktails" width="90" height="90"></a><div><strong>Good coffee. Good mood. Good times.</strong><p>Jackson, Mississippi · <a href="tel:+16012725044">601.272.5044</a></p></div><div class="social"><a href="https://www.instagram.com/coffee2cocktailsjxn/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/search/top?q=Coffee%20ta%20Cocktails" target="_blank" rel="noopener">Find us on Facebook ↗</a></div></div><div class="shell footer-bottom">© <span id="year">2026</span> Coffee ta Cocktails. Alcohol purchases require valid ID and guests must be 21+. Please drink responsibly.</div></footer>
+  <button class="floating-cart" id="floatingCart" type="button" data-open-order aria-label="Review order list"><span>My order</span><b id="cartCount">0</b></button>
+  <dialog id="orderDialog" class="order-dialog" aria-labelledby="orderTitle">
+    <div class="drawer-head"><div><p class="eyebrow">CALL-IN ORDER</p><h2 id="orderTitle">Your order list</h2></div><button class="icon-btn" type="button" data-close-order aria-label="Close order list">×</button></div>
+    <p class="muted-text">Your list is not an order submission. Call us to confirm availability, place your order and pay.</p>
     <div id="cartItems" class="cart-items"></div>
-    <div id="emptyCart" class="empty-cart">
-      <strong>Your cart is empty.</strong>
-      <p>Add something from the menu to get started.</p>
-    </div>
-
-    <div class="cart-summary">
-      <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
-      <div class="muted"><span>Tax</span><span>Calculated at checkout</span></div>
-      <div class="muted"><span>Delivery</span><span>Calculated by provider</span></div>
-    </div>
-
-    <button class="btn btn-gold full" id="checkoutBtn">Continue to Checkout</button>
-  </aside>
-
-  <dialog id="checkoutDialog">
-    <form method="dialog" class="checkout-card" id="checkoutForm">
-      <button class="icon-btn dialog-close" value="cancel" aria-label="Close checkout">×</button>
-      <span class="eyebrow">PICKUP ORDER</span>
-      <h2>Checkout</h2>
-      <p class="muted-text">This starter site includes the full customer checkout flow. Connect your payment provider before accepting live payments.</p>
-      <label>Name<input name="name" required autocomplete="name"></label>
-      <label>Phone<input name="phone" required autocomplete="tel" inputmode="tel"></label>
-      <label>Email<input name="email" type="email" autocomplete="email"></label>
-      <label>Pickup time
-        <select name="pickupTime">
-          <option>ASAP</option>
-          <option>In 30 minutes</option>
-          <option>In 45 minutes</option>
-          <option>In 60 minutes</option>
-        </select>
-      </label>
-      <label>Order notes<textarea name="notes" rows="3" placeholder="Special instructions"></textarea></label>
-      <label class="checkline"><input type="checkbox" name="ageConfirm"> I confirm I am 21+ if my order contains alcohol.</label>
-      <button type="submit" class="btn btn-red full">Review Order</button>
-    </form>
+    <p id="emptyCart" class="empty-cart">Your list is empty. Add items from our menu to get started.</p>
+    <div class="cart-summary"><span>Estimated total (tax included)</span><strong id="subtotal">$0.00</strong></div>
+    <a class="btn btn-gold full" href="tel:+16012725044">Call 601.272.5044</a>
+    <button class="btn btn-outline full" id="copyOrderBtn" type="button">Copy order list</button><p id="copyStatus" role="status" class="muted-text"></p>
+    <button class="btn btn-text full" data-close-order type="button">Continue browsing</button>
   </dialog>
-
-  <dialog id="reviewDialog">
-    <div class="checkout-card">
-      <button class="icon-btn dialog-close" id="closeReview" aria-label="Close">×</button>
-      <span class="eyebrow">ORDER REVIEW</span>
-      <h2>Ready for payment integration.</h2>
-      <div id="reviewContent" class="review-content"></div>
-      <p class="integration-note">For live ordering, connect Stripe/Square/Toast for payment or use DoorDash Storefront as the hosted checkout. The site is already structured for either option.</p>
-      <button class="btn btn-gold full" id="copyOrderBtn">Copy Order Summary</button>
-    </div>
-  </dialog>
-
-  <div class="age-gate" id="ageGate">
-    <div class="age-gate-card">
-      <img src="assets/logo.png" alt="" />
-      <h2>Alcohol item</h2>
-      <p>You must be 21 or older to purchase alcohol. Valid ID is required at pickup or delivery.</p>
-      <div class="age-actions">
-        <button class="btn btn-gold" id="confirmAge">I’m 21+</button>
-        <button class="btn btn-outline" id="cancelAge">Cancel</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <dialog id="ageDialog" aria-labelledby="ageTitle" class="age-dialog"><div class="age-gate-card"><h2 id="ageTitle">Alcohol item</h2><p>You must be 21 or older to purchase alcohol. A valid ID is required at pickup.</p><div class="age-actions"><button class="btn btn-gold" type="button" id="confirmAge">I'm 21+</button><button class="btn btn-outline" type="button" id="cancelAge">Cancel</button></div></div></dialog>
 </body>
 </html>

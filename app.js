@@ -1,180 +1,150 @@
-const MENU = {
-coffee: [
-  {name:"Drip Coffee",desc:"Coffee roasted fresh daily.",sizes:[["10 oz",1.50],["12 oz",1.75],["16 oz",1.95]]}
-],
-espresso: [
-  {name:"Café Mocha",desc:"Dark or white Ghirardelli chocolate.",sizes:[["10 oz",4],["12 oz",4.5],["16 oz",5]]},
-  {name:"Café Latte",desc:"Espresso, steamed milk, froth.",sizes:[["10 oz",3.25],["12 oz",3.75],["16 oz",4.25]]},
-  {name:"Café Breve",desc:"Espresso, steamed half + half, froth.",sizes:[["10 oz",4],["12 oz",4.5],["16 oz",5]]},
-  {name:"Cappuccino",desc:"Espresso, half froth, half steamed milk.",sizes:[["10 oz",3.25],["12 oz",3.75],["16 oz",4.25]]},
-  {name:"Mocha",desc:"Espresso with chocolate & steamed milk.",sizes:[["10 oz",4],["12 oz",4.5],["16 oz",5]]},
-  {name:"Caramel Macchiato",desc:"Espresso with vanilla, milk & caramel drizzle.",sizes:[["10 oz",4.25],["12 oz",4.75],["16 oz",5.25]]},
-  {name:"White Chocolate Mocha",desc:"Espresso with white chocolate & steamed milk.",sizes:[["10 oz",4.25],["12 oz",4.75],["16 oz",5.25]]},
-  {name:"Chai Latte",desc:"Spiced chai with steamed milk.",sizes:[["10 oz",3.75],["12 oz",4.25],["16 oz",4.75]]},
-  {name:"Extra Shot (Espresso)",desc:"Add an extra boost.",sizes:[["Shot",.75]]}
-],
-frappes: [
-  {name:"Frappe",desc:"Choose Mocha, Caramel or Vanilla.",sizes:[["10 oz",3],["12 oz",4],["16 oz",4.75]]}
-],
-tea: [
-  {name:"Tea",desc:"Ask your barista about today's selection.",sizes:[["10 oz",2],["12 oz",2.5],["16 oz",3]]},
-  {name:"Hot Chocolate",desc:"Rich, creamy & delicious.",sizes:[["Regular",2.75]]},
-  {name:"Italian Soda",desc:"Choose your flavor.",sizes:[["Regular",3.25]]},
-  {name:"Bottled Water",desc:"Cold bottled water.",sizes:[["Bottle",1]]}
-],
-smoothies: [
-  {name:"Smoothie",desc:"Strawberry, Mango, Peach, Wildberry or Piña Colada.",sizes:[["10 oz",3],["12 oz",3.75],["16 oz",4.75]]}
-],
-"signature-coffee": [
-  {name:"Cup of: XO",desc:"Espresso, Irish cream & caramel with a shot of whiskey.",sizes:[["Regular",13]],alcohol:true},
-  {name:"The 2-4-1",desc:"RumChata, caramel & Crown Royal.",sizes:[["Regular",13]],alcohol:true},
-  {name:"Mocha Martini",desc:"Espresso, mocha, Irish cream & vodka.",sizes:[["Regular",13]],alcohol:true},
-  {name:"Coffee Old Fashioned",desc:"Whiskey, coffee & simple syrup.",sizes:[["Regular",13]],alcohol:true},
-  {name:"Irish Coffee",desc:"Jameson & coffee with a touch of cream.",sizes:[["Regular",13]],alcohol:true},
-  {name:"Cinnamon Toast Crunch",desc:"RumChata, vanilla & cinnamon whiskey.",sizes:[["Regular",13]],alcohol:true},
-  {name:"Peanut Butter Cup",desc:"Frangelico & chocolate vodka.",sizes:[["Regular",13]],alcohol:true}
-],
-cocktails: [
-  {name:"Pineapple Margarita",desc:"Pineapple, tequila, triple sec & lime.",sizes:[["Regular",9]],alcohol:true},
-  {name:"Classic Margarita",desc:"Tequila, triple sec & fresh lime.",sizes:[["Regular",8]],alcohol:true},
-  {name:"Tequila & Pineapple Juice",desc:"Tequila blended with juicy pineapple.",sizes:[["Regular",9]],alcohol:true},
-  {name:"Amaretto Sour",desc:"Amaretto, sour mix & a splash of sweetness.",sizes:[["Regular",9]],alcohol:true},
-  {name:"C2C",desc:"Our signature cocktail. Bold, smooth & unforgettable.",sizes:[["Regular",11]],alcohol:true},
-  {name:"Strawberry Margarita",desc:"Sweet strawberries, tequila, triple sec & lime.",sizes:[["Regular",9]],alcohol:true},
-  {name:"French 75",desc:"Gin, lemon juice, simple syrup topped with sparkling wine.",sizes:[["Regular",11]],alcohol:true},
-  {name:"Lemon Drop",desc:"Citrus vodka, lemon & a touch of sweetness.",sizes:[["Regular",10]],alcohol:true},
-  {name:"Grandad (Long Island)",desc:"A classic mix of spirits with cola & lime.",sizes:[["Regular",12]],alcohol:true},
-  {name:"Vodka Soda",desc:"Crisp, clean & refreshing.",sizes:[["Regular",9]],alcohol:true},
-  {name:"Tequila Soda",desc:"Tequila, soda water & lime.",sizes:[["Regular",9]],alcohol:true},
-  {name:"Old Fashioned",desc:"Bourbon, bitters, sugar & orange.",sizes:[["Regular",12]],alcohol:true},
-  {name:"Simple Henny",desc:"Hennessy & your choice of mixer.",sizes:[["Regular",9]],alcohol:true}
-],
-"beer-wine": [
-  {name:"Chardonnay",desc:"Wine.",sizes:[["Glass",7]],alcohol:true},
-  {name:"Moscato",desc:"Wine.",sizes:[["Glass",7]],alcohol:true},
-  {name:"White Zinfandel",desc:"Wine.",sizes:[["Glass",7]],alcohol:true},
-  {name:"Cabernet Sauvignon",desc:"Wine.",sizes:[["Glass",7]],alcohol:true},
-  {name:"Merlot",desc:"Wine.",sizes:[["Glass",7]],alcohol:true},
-  {name:"Michelob Ultra",desc:"Beer.",sizes:[["Bottle",4.5]],alcohol:true},
-  {name:"Coors Light",desc:"Beer.",sizes:[["Bottle",4.5]],alcohol:true},
-  {name:"Miller Lite",desc:"Beer.",sizes:[["Bottle",4.5]],alcohol:true},
-  {name:"Bud Light",desc:"Beer.",sizes:[["Bottle",4.5]],alcohol:true},
-  {name:"Corona Extra",desc:"Beer.",sizes:[["Bottle",5.5]],alcohol:true},
-  {name:"Modelo Especial",desc:"Beer.",sizes:[["Bottle",5.5]],alcohol:true},
-  {name:"Red Sangria",desc:"Red wine & fresh fruit.",sizes:[["Glass",7]],alcohol:true},
-  {name:"White Sangria",desc:"White wine & fresh fruit.",sizes:[["Glass",7]],alcohol:true}
-]};
-
-let category = "coffee";
-let cart = [];
-let pendingAlcohol = null;
-let fulfillment = "pickup";
-
-const $ = s => document.querySelector(s);
-const $$ = s => document.querySelectorAll(s);
-const money = n => `$${Number(n).toFixed(2)}`;
-
+"use strict";
+const byId = id => document.getElementById(id);
+const money = value => '$' + Number(value).toFixed(2);
+const sizes = (a,b,c) => [['10 oz',a],['12 oz',b],['16 oz',c]];
+const fixed = (name,desc,price,label='Regular',choice=null,alcohol=false) => ({name,desc,options:[[label,price]],choice,alcohol});
+const drink = (name,desc,a,b,c) => ({name,desc,options:sizes(a,b,c),choice:{label:'Temperature',values:['Hot','Iced']}});
+const alcoholic = (name,desc,price,label='Regular') => fixed(name,desc,price,label,null,true);
+const flavor = (label,values) => ({label,values});
+const MENU = [
+{label:'Coffee & espresso',key:'coffee',items:[
+{name:'Drip Coffee',desc:'Coffee roasted fresh daily.',options:sizes(1.50,1.75,1.95)},
+drink('Café Mocha','Dark or white chocolate.',5,5.5,6),
+drink('Café Latte','Espresso, steamed milk and froth.',4.25,4.75,5.25),
+drink('Café Breve','Espresso, steamed half & half and froth.',5,5.5,6),
+drink('Cappuccino','Espresso, half froth and half steamed milk.',4.25,4.75,5.25),
+drink('Mocha','Espresso with chocolate and steamed milk.',5,5.5,6),
+drink('Caramel Macchiato','Espresso with vanilla, milk and caramel drizzle.',5.25,5.75,6.25),
+drink('White Chocolate Mocha','Espresso with white chocolate and steamed milk.',5.25,5.75,6.25),
+drink('Chai Latte','Spiced chai with steamed milk.',4.75,5.25,5.75),
+fixed('Extra Espresso Shot','Add an extra boost.',.75,'Shot'),
+fixed('Add a Flavor','Customize your coffee.',1,'Add-on',flavor('Flavor',['Caramel','Vanilla','Hazelnut','Mocha','White Chocolate','Irish Cream','Coconut']))
+]},
+{label:'Frappes, tea & more',key:'beverages',items:[
+{name:'Frappe',desc:'Blended and creamy.',options:[['12 oz',5],['16 oz',5.75]],choice:flavor('Flavor',['Mocha','Caramel','Vanilla'])},
+{name:'Tea',desc:'Ask your barista about our selection.',options:sizes(2,2.5,3)},
+fixed('Hot Chocolate','Rich, creamy and delicious.',2.75),
+fixed('Refresher','Choose your flavor; ask about today’s selection.',3.25),
+fixed('Bottled Water','Cold bottled water.',1,'Bottle')
+]},
+{label:'Breakfast',key:'breakfast',items:[
+fixed('Breakfast Platter','Eggs, grits, two sausage patties and toast.',5.75,'Platter'),
+fixed('Eggs','Breakfast side.',1.50),
+fixed('Grits','Warm and satisfying.',1.50),
+fixed('Sausage Patties','Breakfast favorite.',1.75,'Each'),
+fixed('Toast','Wheat or white.',1.25,'Order',flavor('Bread',['Wheat','White'])),
+fixed('Oatmeal','Choose your flavor.',1.50,'Bowl',flavor('Flavor',['Maple & Cinnamon','Peaches & Cream','Regular'])),
+fixed('French Toast Sticks','Four golden French toast sticks.',4.50,'4 pieces')
+]},
+{label:'Wings & meals',key:'wings',items:[
+{name:'Just Wings',desc:'Air-fried wings. Dipping sauces: Ranch, Honey Mustard or BBQ.',options:[['6 pieces',8],['8 pieces',10],['10 pieces',12]],choice:flavor('Wing flavor',['Hot','Oven Roasted','Garlic Parm']),sauce:true},
+{name:'Wings Meal',desc:'Wings, fries and a 12 oz drink.',options:[['6 pieces',12],['8 pieces',15],['10 pieces',18]],choice:flavor('Wing flavor',['Hot','Oven Roasted','Garlic Parm']),sauce:true},
+fixed('Extra Dipping Sauce','Ranch, honey mustard or BBQ.',.50,'Add-on',flavor('Sauce',['Ranch','Honey Mustard','BBQ'])),
+fixed('Just Chicken Tenders','Three chicken tenders.',6,'3 pieces'),
+fixed('Chicken Tenders Meal','Chicken tenders, fries and a 12 oz drink.',11,'Meal'),
+fixed('Chicken Tenders & Waffles','Served with a 12 oz drink.',12,'Meal')
+]},
+{label:'Pizza & snacks',key:'snacks',items:[
+fixed('Whole Pizza','Pick your favorite toppings.',9,'Whole pizza',flavor('Flavor',['Pepperoni','Cheese','Sausage','Sausage & Pepperoni','Supreme'])),
+fixed('Nachos','Classic cheese nachos.',3.50),
+fixed('Add Jalapeños','Add to your nachos.',1,'Add-on'),
+fixed('French Fries','Side order.',3,'Side'),
+fixed('Egg Rolls','Two egg rolls.',4,'2 pieces')
+]},
+{label:'Cocktails',key:'cocktails',items:[
+alcoholic('Grandad (Long Island)','Our house Long Island.',12),
+alcoholic('Old Fashioned','Bourbon, bitters, sugar and orange.',12),
+alcoholic('Pineapple Margarita','Pineapple, tequila, triple sec and lime.',9),
+alcoholic('Classic Margarita','Tequila, triple sec and fresh lime.',8),
+alcoholic('Tequila & Pineapple Juice','Tequila blended with pineapple.',9),
+alcoholic('Amaretto Sour','Amaretto, sour mix and a splash of sweetness.',9),
+alcoholic('C2C','Our signature cocktail.',11),
+alcoholic('Strawberry Margarita','Strawberries, tequila, triple sec and lime.',9),
+alcoholic('French 75','Gin, lemon juice, simple syrup and sparkling wine.',11),
+alcoholic('Lemon Drop','Citrus vodka, lemon and a touch of sweetness.',10),
+alcoholic('Vodka Soda','Crisp, clean and refreshing.',9),
+alcoholic('Tequila Soda','Tequila, soda water and lime.',9),
+alcoholic('Simple Henny','Hennessy and your choice of mixer.',9)
+]},
+{label:'Signature coffees',key:'signature',items:[
+alcoholic('Cup of: XO','Espresso, Irish cream, caramel and whiskey.',13),
+alcoholic('The 2-4-1','RumChata, caramel and Crown Royal.',13),
+alcoholic('Mocha Martini','Espresso, mocha, Irish cream and vodka.',13),
+alcoholic('Coffee Old Fashioned','Whiskey, coffee and simple syrup.',13),
+alcoholic('Irish Coffee','Jameson and coffee with a touch of cream.',13),
+alcoholic('Cinnamon Toast Crunch','RumChata, vanilla and cinnamon whiskey.',13),
+alcoholic('Peanut Butter Cup','Frangelico and chocolate vodka.',13)
+]},
+{label:'Beer & wine',key:'beer-wine',items:[
+alcoholic('Michelob Ultra','Beer.',4.50,'Bottle'),
+alcoholic('Bud Light','Beer.',4.50,'Bottle'),
+{name:'Budweiser',desc:'Beer. Call for current price.',options:[],alcohol:true},
+alcoholic('Corona','Beer.',5.50,'Bottle'),
+...['Chardonnay','Moscato','White Zinfandel','Cabernet Sauvignon','Merlot','Red Sangria','White Sangria'].map(name=>alcoholic(name,'Wine.',7,'Glass'))
+]}
+];
+let active = 'coffee', query = '', cart = [], pending = null;
+const el = (tag,cls,text) => {const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+const action = (text,cls,handler) => {const node=el('button',cls,text);node.type='button';node.addEventListener('click',handler);return node;};
+const select = (label,values) => {const wrapper=el('label','choice-label',label);const input=el('select');values.forEach(value=>{const opt=el('option','',value);opt.value=value;input.append(opt)});wrapper.append(input);return {wrapper,input};};
+function renderTabs(){
+  const tabs=byId('menuTabs');tabs.replaceChildren();
+  MENU.forEach(group=>{const btn=action(group.label,'tab',()=>{active=group.key;query='';byId('menuSearch').value='';renderTabs();renderMenu();});btn.setAttribute('aria-pressed',String(group.key===active&&!query));tabs.append(btn)});
+}
 function renderMenu(){
-  const grid = $("#menuGrid");
-  grid.innerHTML = "";
-  MENU[category].forEach((item, index)=>{
-    const selected = item.sizes[0];
-    const card = document.createElement("article");
-    card.className = "menu-card" + (item.alcohol ? " alcohol" : "");
-    card.innerHTML = `
-      <div class="topline"><h3>${item.name}</h3><span class="price">${money(selected[1])}</span></div>
-      <p class="desc">${item.desc}</p>
-      <div class="size-row">${item.sizes.map((s,i)=>`<button class="size-btn ${i===0?"active":""}" data-i="${i}">${s[0]} · ${money(s[1])}</button>`).join("")}</div>
-      <div class="card-footer">${item.alcohol?'<span class="alcohol-tag">21+ ID REQUIRED</span>':'<span></span>'}<button class="add-btn">+ Add</button></div>`;
-    let sizeIndex=0;
-    card.querySelectorAll(".size-btn").forEach(btn=>btn.addEventListener("click",()=>{
-      sizeIndex=Number(btn.dataset.i);
-      card.querySelectorAll(".size-btn").forEach(b=>b.classList.remove("active"));
-      btn.classList.add("active");
-      card.querySelector(".price").textContent=money(item.sizes[sizeIndex][1]);
-    }));
-    card.querySelector(".add-btn").addEventListener("click",()=>{
-      const action=()=>addToCart(item,item.sizes[sizeIndex]);
-      if(item.alcohol) requestAge(action); else action();
-    });
-    grid.appendChild(card);
+  const grid=byId('menuGrid');grid.replaceChildren();
+  const group=MENU.find(x=>x.key===active);
+  const results=query ? MENU.flatMap(g=>g.items).filter(item=>[item.name,item.desc,item.choice?.values?.join(' ')].join(' ').toLowerCase().includes(query)) : group.items;
+  byId('categoryTitle').textContent=query ? 'Search results' : group.label;
+  if(!results.length){grid.append(el('p','no-results','No matching items. Try a different search.'));return;}
+  results.forEach(item=>{
+    const card=el('article','menu-card'+(item.alcohol?' alcohol':''));
+    const top=el('div','item-top'), price=el('span','item-price',item.options.length?money(item.options[0][1]):'Call for price');
+    top.append(el('h3','',item.name),price);card.append(top,el('p','item-desc',item.desc));
+    let idx=0;const choices=[];
+    if(item.options.length>1){
+      const opts=el('div','options');
+      item.options.forEach((option,i)=>{const button=action(option[0]+' · '+money(option[1]),'option',()=>{idx=i;opts.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));price.textContent=money(option[1]);});button.setAttribute('aria-pressed',String(i===0));opts.append(button)});
+      card.append(opts);
+    }else if(item.options.length && !['Regular','Order'].includes(item.options[0][0])){card.append(el('p','item-desc',item.options[0][0]));}
+    if(item.choice){const s=select(item.choice.label,item.choice.values);card.append(s.wrapper);choices.push(s.input);}
+    if(item.sauce){const s=select('Dipping sauce',['Ranch','Honey Mustard','BBQ','No sauce']);card.append(s.wrapper);choices.push(s.input);}
+    const bottom=el('div','card-bottom');bottom.append(el('small','',item.alcohol?'21+ ID REQUIRED':''));
+    if(!item.options.length){const call=el('a','add-btn','Call to order');call.href='tel:+16012725044';bottom.append(call);}
+    else bottom.append(action('+ Add to list','add-btn',()=>{const option=item.options[idx];const details=[option[0],...choices.map(c=>c.value)].filter(Boolean).join(' · ');const orderAction=()=>addItem(item.name,details,option[1]);if(item.alcohol){pending=orderAction;byId('ageDialog').showModal();}else{orderAction();}}));
+    card.append(bottom);grid.append(card);
   });
 }
-function requestAge(action){
-  pendingAlcohol=action; $("#ageGate").classList.add("open");
-}
-$("#confirmAge").onclick=()=>{ $("#ageGate").classList.remove("open"); if(pendingAlcohol) pendingAlcohol(); pendingAlcohol=null; };
-$("#cancelAge").onclick=()=>{ $("#ageGate").classList.remove("open"); pendingAlcohol=null; };
-
-function addToCart(item,size){
-  const key=`${item.name}|${size[0]}`;
-  const existing=cart.find(x=>x.key===key);
-  if(existing) existing.qty++; else cart.push({key,name:item.name,size:size[0],price:size[1],qty:1,alcohol:!!item.alcohol});
-  renderCart(); openDrawer();
-}
+function addItem(name,detail,price){const key=name+'|'+detail;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,name,detail,price,qty:1});renderCart();const b=byId('floatingCart');b.setAttribute('aria-label', 'Review order list, '+cart.reduce((a,x)=>a+x.qty,0)+' items');byId('orderDialog').showModal();}
 function renderCart(){
-  const wrap=$("#cartItems"); wrap.innerHTML="";
-  cart.forEach((x,i)=>{
-    const row=document.createElement("div"); row.className="cart-item";
-    row.innerHTML=`<div><strong>${x.name}</strong><br><small>${x.size} · ${money(x.price)}</small></div>
-      <div class="qty"><button data-minus>−</button><span>${x.qty}</span><button data-plus>+</button></div>`;
-    row.querySelector("[data-minus]").onclick=()=>{x.qty--; if(x.qty<=0) cart.splice(i,1); renderCart();};
-    row.querySelector("[data-plus]").onclick=()=>{x.qty++; renderCart();};
-    wrap.appendChild(row);
+  const items=byId('cartItems');items.replaceChildren();
+  cart.forEach(item=>{
+    const row=el('div','cart-item'),info=el('div'),qty=el('div','qty');
+    info.append(el('strong','',item.name),el('small','',item.detail+' — '+money(item.price)));
+    const less=action('−','',()=>{item.qty--;if(item.qty===0)cart=cart.filter(x=>x!==item);renderCart();});
+    const more=action('+','',()=>{item.qty++;renderCart();});
+    less.setAttribute('aria-label','Remove one '+item.name);more.setAttribute('aria-label','Add one '+item.name);
+    qty.append(less,el('span','',String(item.qty)),more);row.append(info,qty);items.append(row);
   });
-  const qty=cart.reduce((a,x)=>a+x.qty,0), sub=cart.reduce((a,x)=>a+x.price*x.qty,0);
-  $("#cartCount").textContent=qty; $("#subtotal").textContent=money(sub);
-  $("#emptyCart").style.display=cart.length?"none":"block";
+  byId('emptyCart').hidden=cart.length>0;byId('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);byId('subtotal').textContent=money(cart.reduce((a,x)=>a+x.qty*x.price,0));byId('copyOrderBtn').disabled=!cart.length;byId('copyStatus').textContent='';
 }
-function openDrawer(){
-  $("#orderDrawer").classList.add("open"); $("#drawerBackdrop").classList.add("open"); $("#orderDrawer").setAttribute("aria-hidden","false");
-}
-function closeDrawer(){
-  $("#orderDrawer").classList.remove("open"); $("#drawerBackdrop").classList.remove("open"); $("#orderDrawer").setAttribute("aria-hidden","true");
-}
-$$("[data-open-order]").forEach(b=>b.addEventListener("click",openDrawer));
-$("#closeDrawer").onclick=closeDrawer; $("#drawerBackdrop").onclick=closeDrawer;
-
-$$(".tab").forEach(t=>t.addEventListener("click",()=>{
-  $$(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");category=t.dataset.category;renderMenu();
-}));
-$$(".fulfill").forEach(b=>b.addEventListener("click",()=>{
-  $$(".fulfill").forEach(x=>x.classList.remove("active"));b.classList.add("active");fulfillment=b.dataset.fulfillment;
-  $("#deliveryNotice").classList.toggle("hidden",fulfillment!=="delivery");
-  $("#checkoutBtn").classList.toggle("hidden",fulfillment==="delivery");
-}));
-
-$("#checkoutBtn").onclick=()=>{
-  if(!cart.length){alert("Add at least one item to your order.");return;}
-  closeDrawer(); $("#checkoutDialog").showModal();
-};
-$("#checkoutForm").addEventListener("submit",(e)=>{
-  e.preventDefault();
-  const data=Object.fromEntries(new FormData(e.target).entries());
-  const hasAlcohol=cart.some(x=>x.alcohol);
-  if(hasAlcohol && !e.target.ageConfirm.checked){alert("Please confirm you are 21+ for alcohol items.");return;}
-  const sub=cart.reduce((a,x)=>a+x.price*x.qty,0);
-  const lines=cart.map(x=>`${x.qty} × ${x.name} (${x.size}) — ${money(x.qty*x.price)}`).join("\n");
-  window.lastOrderSummary=`COFFEE TA COCKTAILS — PICKUP ORDER\n\nCustomer: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email||"-"}\nPickup: ${data.pickupTime}\n\n${lines}\n\nSubtotal: ${money(sub)}\nTax: calculated at live checkout\n\nNotes: ${data.notes||"-"}`;
-  $("#reviewContent").textContent=window.lastOrderSummary;
-  $("#checkoutDialog").close(); $("#reviewDialog").showModal();
+byId('menuSearch').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderTabs();renderMenu();});
+document.querySelectorAll('[data-open-order]').forEach(b=>b.addEventListener('click',()=>{renderCart();byId('orderDialog').showModal();}));
+document.querySelectorAll('[data-close-order]').forEach(b=>b.addEventListener('click',()=>byId('orderDialog').close()));
+byId('confirmAge').addEventListener('click',()=>{byId('ageDialog').close();const fn=pending;pending=null;if(fn)fn();});
+byId('cancelAge').addEventListener('click',()=>{pending=null;byId('ageDialog').close();});
+byId('ageDialog').addEventListener('cancel',()=>{pending=null;});
+byId('copyOrderBtn').addEventListener('click',async()=>{
+  const total=cart.reduce((a,x)=>a+x.qty*x.price,0);
+  const summary=['Coffee ta Cocktails — call-in order list',...cart.map(x=>x.qty+' × '+x.name+' ('+x.detail+') — '+money(x.qty*x.price)),'Estimated total: '+money(total),'Call 601.272.5044 to confirm and pay. Not yet submitted.'].join('\n');
+  try{await navigator.clipboard.writeText(summary);byId('copyStatus').textContent='Order list copied. Call 601.272.5044 to place your order.';}
+  catch{byId('copyStatus').textContent='Unable to copy automatically. Please keep the list open while calling.';}
 });
-$("#closeReview").onclick=()=>$("#reviewDialog").close();
-$("#copyOrderBtn").onclick=async()=>{
-  await navigator.clipboard.writeText(window.lastOrderSummary||"");
-  $("#copyOrderBtn").textContent="Copied!";
-  setTimeout(()=>$("#copyOrderBtn").textContent="Copy Order Summary",1500);
-};
-
+const toggle=byId('mobileToggle'),nav=byId('siteNav');
+function closeNav(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));
 const cfg=window.C2C_CONFIG||{};
-$("#storeAddress").textContent=cfg.address||"";
-$("#storeHours").textContent=cfg.hours||"";
-$("#directionsBtn").href=cfg.mapsUrl||"#";
-$("#phoneBtn").href=cfg.phone?`tel:${cfg.phone}`:"#";
-$("#phoneBtn").textContent=cfg.phone?`Call ${cfg.phone}`:"Add Phone";
-$("#doorDashBtn").href=cfg.doorDashStorefrontUrl||"#";
-$("#doorDashBtn").onclick=(e)=>{
-  if(!cfg.doorDashStorefrontUrl){e.preventDefault();alert("Add the DoorDash Storefront URL in config.js after DoorDash activates Online Ordering.");}
-};
-$("#year").textContent=new Date().getFullYear();
-renderMenu();renderCart();
+if(cfg.eventExpiresAt && Date.now()>=Date.parse(cfg.eventExpiresAt)){['eventBanner','new-year','eventNav','holidayHours'].forEach(id=>byId(id).hidden=true);}
+byId('year').textContent=String(new Date().getFullYear());
+renderTabs();renderMenu();renderCart();
